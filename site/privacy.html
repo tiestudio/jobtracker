@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy policy — Job Tracker</title>
+  <meta name="description" content="How the Job Tracker Chrome extension handles your data: it stays in your browser or your own Google Sheet." />
+  <!-- TODO: replace https://YOUR-DOMAIN with the real domain. -->
+  <link rel="canonical" href="https://YOUR-DOMAIN/privacy.html" />
+  <meta name="theme-color" content="#003554" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="./" aria-label="Job Tracker home">
+        <img class="logo logo-light" src="assets/logo.png" alt="Job Tracker" width="123" height="28" />
+        <img class="logo logo-dark" src="assets/logo-dark.png" alt="Job Tracker" width="123" height="28" />
+      </a>
+      <nav aria-label="Main">
+        <a href="./#features">Features</a>
+        <a href="./#faq">FAQ</a>
+        <a class="btn btn-primary btn-small" href="#" data-store-link>Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <h1>Privacy policy</h1>
+    <!-- Update this date whenever the policy changes. -->
+    <p class="updated">Last updated: 1 December 2026</p>
+
+    <div class="summary">
+      <p>
+        <strong>In short:</strong> Job Tracker has no servers and no accounts. The applications you
+        track are stored in your browser or, if you choose, in a Google Sheet in your own Google
+        Drive. We (TIES, the developer) never receive, see, sell or share your data, and the
+        extension contains no analytics or advertising.
+      </p>
+    </div>
+
+    <h2>Who we are</h2>
+    <p>
+      Job Tracker is a Chrome extension developed by TIES (“we”, “us”). This policy explains what
+      data the extension handles, where it is stored and how you stay in control of it. It also
+      covers this website.
+    </p>
+
+    <h2>What data Job Tracker handles</h2>
+    <p>Job Tracker only handles information you enter or ask it to fill in:</p>
+    <ul>
+      <li>
+        <strong>Your job applications:</strong> date, company, role, job description, link to the
+        job posting, status and your notes.
+      </li>
+      <li>
+        <strong>Job posting content, when you ask for it:</strong> when you click “Fill from this
+        page”, the extension reads the job posting open in the current tab (its title, structured
+        job information published by the site, headings and web address) to fill in the form. This
+        happens on your computer, only when you click the button, and only on sites you have allowed
+        it to read. Nothing is read in the background.
+      </li>
+      <li>
+        <strong>Settings:</strong> your light/dark preference, whether and to which spreadsheet you
+        are connected, and the application you are currently filling in.
+      </li>
+    </ul>
+    <p>
+      Job Tracker does not collect your name, email address, browsing history, location or any other
+      personal information, and it does not use cookies.
+    </p>
+
+    <h2>Where your data is stored</h2>
+    <h3>In your browser (default)</h3>
+    <p>
+      Unless you connect Google Sheets, your applications and settings are stored only in Chrome’s
+      local extension storage on your computer. They are not synced or sent anywhere.
+    </p>
+    <h3>In your Google Sheet (optional)</h3>
+    <p>
+      If you choose “Connect Google Drive”, Job Tracker creates a spreadsheet called “Job Tracker” in
+      your own Google Drive and saves your applications there. Your browser talks directly to
+      Google’s Sheets service; the data never passes through any server of ours. The spreadsheet
+      belongs to you, and Google’s own privacy policy applies to it.
+    </p>
+
+    <h2>Google account access</h2>
+    <p>When you connect Google, Job Tracker asks for one permission:</p>
+    <ul>
+      <li>
+        <code>drive.file</code> — “See, edit, create and delete only the specific Google Drive files
+        you use with this app”. Job Tracker uses it to create its spreadsheet and to read and update
+        the applications in it (including the column headings, date format and status drop-down).
+        It cannot see or open any of your other files.
+      </li>
+    </ul>
+    <p>
+      Sign-in is handled by Chrome and Google. Job Tracker never sees your Google password, and the
+      access token Chrome provides is used only to talk to Google Sheets.
+    </p>
+    <p>
+      Job Tracker’s use and transfer of information received from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+      including the Limited Use requirements. Data from your Google Sheet is used only to show and
+      update your applications in the extension. It is not transferred to anyone, not used for
+      advertising, and not read by people.
+    </p>
+
+    <h2>Browser permissions and why they are needed</h2>
+    <ul>
+      <li><strong>Storage and unlimited storage:</strong> to save your applications and settings in your browser, including long job descriptions.</li>
+      <li><strong>Side panel:</strong> to show Job Tracker next to the page you are viewing.</li>
+      <li><strong>Identity:</strong> to let you sign in to Google, only if you choose to connect Google Sheets.</li>
+      <li><strong>Scripting and site access (optional):</strong> to read the open job posting when you click “Fill from this page”. Chrome asks for your permission the first time; you can withdraw it at any time in Chrome’s extension settings.</li>
+      <li><strong>Access to sheets.googleapis.com:</strong> to save to and read from your Google Sheet.</li>
+    </ul>
+
+    <h2>Sharing</h2>
+    <p>
+      We do not sell, rent or share your data, because we never receive it. Your data is only sent to
+      Google, and only if you connect Google Sheets.
+    </p>
+
+    <h2>Your control over your data</h2>
+    <ul>
+      <li><strong>View, edit and delete</strong> any application in the Job Tracker dashboard.</li>
+      <li><strong>Export</strong> everything as a CSV file at any time.</li>
+      <li><strong>Disconnect Google</strong> in the extension’s settings. Your spreadsheet stays in your Drive until you delete it.</li>
+      <li><strong>Revoke Google access</strong> completely at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      <li><strong>Remove all local data</strong> by uninstalling the extension.</li>
+    </ul>
+
+    <h2>Links to other services</h2>
+    <p>
+      The extension and this website link to Ko-fi, where you can optionally support the project.
+      Ko-fi is only contacted if you click the link, and its own privacy policy applies there.
+    </p>
+
+    <h2>This website</h2>
+    <p>
+      This website uses no cookies, analytics or tracking. The demo video is embedded using
+      YouTube’s privacy-enhanced mode and is loaded from YouTube only when you press play; after
+      that, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>
+      applies to the video. Like any website, the hosting provider may keep standard technical logs
+      (such as IP addresses) for security and operation.
+    </p>
+
+    <h2>Children</h2>
+    <p>Job Tracker is not directed at children under 13 and does not knowingly handle their data.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If Job Tracker starts handling data differently, we will update this page and the “Last
+      updated” date above before the change takes effect.
+    </p>
+
+    <h2>Contact</h2>
+    <!-- TODO: replace CONTACT_EMAIL with the support contact email. -->
+    <p>Questions about privacy? Email <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> TIES · Job Tracker</span>
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="https://ko-fi.com/tiesdigital" target="_blank" rel="noopener">Support</a>
+        <a href="mailto:CONTACT_EMAIL">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

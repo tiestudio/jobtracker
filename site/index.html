@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Tracker — Keep track of every job application, right in Chrome</title>
+  <meta name="description" content="Job Tracker is a free Chrome extension that fills in job applications from the posting in one click and keeps them in your browser or your own Google Sheet." />
+  <!-- TODO: replace https://YOUR-DOMAIN with the real domain once it's decided. -->
+  <link rel="canonical" href="https://YOUR-DOMAIN/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Job Tracker — every job application, one click away" />
+  <meta property="og:description" content="Fill in applications from the job posting in one click. Keep them in your browser or your own Google Sheet. Free." />
+  <meta property="og:url" content="https://YOUR-DOMAIN/" />
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.png" />
+  <meta name="theme-color" content="#003554" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="./" aria-label="Job Tracker home">
+        <img class="logo logo-light" src="assets/logo.png" alt="Job Tracker" width="123" height="28" />
+        <img class="logo logo-dark" src="assets/logo-dark.png" alt="Job Tracker" width="123" height="28" />
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <!-- TODO: replace # with the Chrome Web Store listing URL after publishing (all "Add to Chrome" links). -->
+        <a class="btn btn-primary btn-small" href="#" data-store-link>Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Free Chrome extension</span>
+        <h1>Every job application, <span class="hl">one click</span> away.</h1>
+        <p class="lead">
+          Job Tracker lives in Chrome’s side panel. Open a job posting, fill in the role in one click,
+          and keep all your applications organised — in your browser or your own Google Sheet.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#" data-store-link>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add to Chrome — it’s free
+          </a>
+          <a class="btn magic" href="#demo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z" fill="currentColor" stroke-width="1.25"/><path d="M19 3v4M17 5h4"/></svg>
+            See it in action
+          </a>
+        </div>
+        <p class="fine">No account needed · Works without Google · Your data stays yours</p>
+
+        <div class="hero-shot">
+          <!-- TODO: replace this placeholder with a real screenshot:
+               <figure class="shot"><img src="assets/hero.png" alt="…" width="1280" height="800" /></figure> -->
+          <figure class="shot placeholder">
+            <figcaption>Screenshot: a job posting with the Job Tracker side panel open next to it</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Less copy-paste, more applying</h2>
+          <p>Everything you need to keep your job search organised, and nothing you don’t.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z" fill="currentColor" stroke-width="1.25"/><path d="M19 3v4M17 5h4"/></svg></span>
+            <h3>Fill from the page</h3>
+            <p>One click reads the job posting and fills in the company, role, description and link. You just check it.</p>
+          </article>
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+            <h3>“Already applied” warning</h3>
+            <p>Type a company you’ve applied to before and Job Tracker tells you when, for which role, and what happened.</p>
+          </article>
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <h3>A dashboard for everything</h3>
+            <p>See all your applications at a glance. Edit any field in place, add notes, and track each one from Applied to Offer.</p>
+          </article>
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span>
+            <h3>Your browser or your Sheet</h3>
+            <p>Start right away with everything saved in your browser. Connect Google Sheets whenever you like — the sheet lives in your own Drive.</p>
+          </article>
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+            <h3>Export anytime</h3>
+            <p>Download your applications as a CSV file for Excel, Numbers or anything else. No lock-in.</p>
+          </article>
+          <article class="feature">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
+            <h3>Light and dark</h3>
+            <p>A calm, distraction-free design that matches how you like to work, day or night.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>From job posting to tracked application in under ten seconds.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Open a job posting</h3>
+            <p>Click the Job Tracker icon in Chrome’s toolbar and the side panel opens next to the page.</p>
+          </li>
+          <li>
+            <h3>Fill from this page</h3>
+            <p>One click fills in what it finds. Fix anything it missed — every change is saved as you type.</p>
+          </li>
+          <li>
+            <h3>Stay on top of it</h3>
+            <p>Open the dashboard to update statuses, add notes and see where every application stands.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="demo" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>See it in action</h2>
+          <p>A one-minute tour of the side panel and the dashboard.</p>
+        </div>
+        <!-- TODO: put the YouTube video id in data-video-id (the part after "v=" in the video link). -->
+        <div class="video" data-video-id="YOUTUBE_VIDEO_ID">
+          <button class="video-play" type="button" aria-label="Play the Job Tracker demo video">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+            Watch the demo
+          </button>
+        </div>
+        <p class="video-note">The video loads from YouTube only when you press play.</p>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Take a look</h2>
+        </div>
+        <div class="gallery">
+          <!-- TODO: replace placeholders with real screenshots (same images as the Chrome Web Store listing). -->
+          <figure class="shot placeholder wide">
+            <figcaption>Screenshot: the dashboard with status cards, search and the applications table</figcaption>
+          </figure>
+          <figure class="shot placeholder">
+            <figcaption>Screenshot: the “Already applied” warning in the side panel</figcaption>
+          </figure>
+          <figure class="shot placeholder">
+            <figcaption>Screenshot: dark mode</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Private by design</h2>
+          <p>Your job search is your business. Job Tracker is built so we never see it.</p>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <div>
+              <h3>No servers, no accounts</h3>
+              <p>Your applications are stored in your browser, or in a Google Sheet in your own Drive. Nothing is sent to us.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+            <div>
+              <h3>No tracking or ads</h3>
+              <p>No analytics, no ads, no selling data. The extension doesn’t phone home.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div>
+              <h3>Reads a page only when you ask</h3>
+              <p>“Fill from this page” looks at the open tab only when you click it, and only after you allow it.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>
+            <div>
+              <h3>Minimal Google access</h3>
+              <p>If you connect Google, Job Tracker can only open the spreadsheet it creates for you — never your other files.</p>
+            </div>
+          </div>
+        </div>
+        <p class="center-link"><a href="privacy.html">Read the full privacy policy</a></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is Job Tracker really free?</summary>
+            <p>Yes. There are no paid plans, limits or ads. If it helps your job search, you can support its development with a coffee on Ko-fi — entirely optional.</p>
+          </details>
+          <details>
+            <summary>Do I need a Google account?</summary>
+            <p>No. Out of the box, everything is saved in your browser. Connecting Google Sheets is optional — it’s handy if you want your applications in a spreadsheet or on several computers.</p>
+          </details>
+          <details>
+            <summary>Which job sites does “Fill from this page” work on?</summary>
+            <p>It works best on sites that publish structured job information, which includes most company career pages and applicant-tracking systems. Elsewhere it makes a best guess. It can miss or misread fields, so always give them a quick check — it never overwrites anything you’ve typed.</p>
+          </details>
+          <details>
+            <summary>Can I edit my applications in Google Sheets directly?</summary>
+            <p>Yes. The sheet is a normal spreadsheet in your Drive. Changes you make there show up in the dashboard, and rows you add by hand can be edited from Job Tracker too.</p>
+          </details>
+          <details>
+            <summary>What happens if I disconnect Google?</summary>
+            <p>Your sheet stays in your Drive, untouched. You can reconnect it later by pasting its link, or start a new one.</p>
+          </details>
+          <details>
+            <summary>How do I get my data out?</summary>
+            <p>Use “Export CSV” in the dashboard at any time. If you use Google Sheets, your data is already in your own spreadsheet.</p>
+          </details>
+          <details>
+            <summary>Does it work in other browsers?</summary>
+            <p>Job Tracker is built for Google Chrome. It may work in other Chromium browsers that support side panels, but Chrome is the only one we test on.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support">
+      <div class="wrap">
+        <div class="support-card">
+          <h2>Made by TIES</h2>
+          <p>Job Tracker is free and built independently. If it makes your job search a little easier, you can support it with a coffee.</p>
+          <a class="btn btn-primary" href="https://ko-fi.com/tiesdigital" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/></svg>
+            Buy me a coffee on Ko-fi
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> TIES · Job Tracker</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://ko-fi.com/tiesdigital" target="_blank" rel="noopener">Support</a>
+        <!-- TODO: replace with the support contact email. -->
+        <a href="mailto:CONTACT_EMAIL">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

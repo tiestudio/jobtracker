@@ -1,0 +1,614 @@
+/* Design tokens — single source of truth for the side panel and dashboard.
+   Light is the default; the dark values below apply when <html> has
+   data-theme="dark" (set by theme.ts). */
+:root {
+  color-scheme: light;
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --border: #E8E7E3;
+  --row-hover: #FCFCFB;
+  --text-primary: #2A2A27;
+  --text-secondary: #8C8A85;
+  --accent: #003554;
+  --on-accent: #FFFFFF;
+  --accent-2: #00A6FB;
+  --accent-soft: #E3F4FF;
+  --accent-border: #B8E1FB;
+  --accent-deep: #003554;
+  --magic-from: #003554;
+  --magic-glow: rgba(0, 166, 251, 0.35);
+  --danger: #B3555A;
+  --danger-soft: #FBEDEE;
+  --danger-border: #E9C3C5;
+  --success-soft: #E6F6EC;
+  --success-border: #B9E2C8;
+  --muted-soft: #F3F2EF;
+  --warn-bg: #FFF6E5;
+  --warn-border: #E8C27A;
+  --warn-divider: #F0DDB5;
+  --warn-tag-bg: #E8C27A;
+  --warn-tag-text: #5A3E00;
+  --inverse-bg: #2A2A27;
+  --inverse-text: #FFFFFF;
+  --inverse-link: #5CC4FF;
+  --backdrop: rgba(42, 42, 39, 0.25);
+  --shadow: rgba(0, 0, 0, 0.12);
+  --font: -apple-system, "Inter", system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161615;
+  --surface: #1F1F1D;
+  --border: #353430;
+  --row-hover: #242422;
+  --text-primary: #ECEBE7;
+  --text-secondary: #9C9A94;
+  --accent: #5CC4FF;
+  --on-accent: #06202F;
+  --accent-2: #00A6FB;
+  --accent-soft: #10324A;
+  --accent-border: #1E5679;
+  --accent-deep: #1B6FA3;
+  --magic-from: #1B6FA3;
+  --magic-glow: rgba(0, 166, 251, 0.45);
+  --danger: #E58489;
+  --danger-soft: #3A1F21;
+  --danger-border: #6E3A3E;
+  --success-soft: #173022;
+  --success-border: #2F5E43;
+  --muted-soft: #2A2A27;
+  --warn-bg: #2E2615;
+  --warn-border: #6B5424;
+  --warn-divider: #4A3B1C;
+  --warn-tag-bg: #6B5424;
+  --warn-tag-text: #F5DFA8;
+  --inverse-bg: #ECEBE7;
+  --inverse-text: #1F1F1D;
+  --inverse-link: #005E8F;
+  --backdrop: rgba(0, 0, 0, 0.55);
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* Logo variant per theme (see Logo in ThemeSwitch.tsx) */
+
+.logo-dark {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .logo-light {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .logo-dark {
+  display: block !important;
+}
+
+/* Theme switch (segmented: light / dark) */
+
+.theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.theme-switch button:hover {
+  color: var(--text-primary);
+}
+
+.theme-switch button.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+/* Layout */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+
+.topbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.panel p {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+/* Status line */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-height: 16px;
+  margin: 10px 0;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.status-dot.saving {
+  background: var(--text-secondary);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status-dot.saved {
+  background: var(--accent-2);
+}
+
+.status-dot.error {
+  background: var(--danger);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Buttons */
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+button.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.secondary,
+a.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+button.secondary:hover,
+a.secondary:hover {
+  background: var(--accent-soft);
+}
+
+button.neutral {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+button.neutral:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+}
+
+button.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+}
+
+button.icon:hover,
+button.icon.active {
+  color: var(--text-primary);
+  background: var(--border);
+}
+
+/* "Fill from this page" — the one special action, so it gets a slowly
+   rotating gradient border in the brand blues. The angle is a registered
+   custom property so it can be animated smoothly. */
+
+@property --magic-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.fill-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+button.magic {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(
+      from var(--magic-angle),
+      var(--magic-from),
+      var(--accent-2),
+      #9BDCFF,
+      var(--accent-2),
+      var(--magic-from)
+    ) border-box;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  animation: magic-spin 4s linear infinite;
+  transition: box-shadow 0.2s ease;
+}
+
+button.magic:hover {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 16px var(--magic-glow);
+}
+
+button.magic:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 16px var(--magic-glow);
+}
+
+button.magic.working {
+  animation-duration: 0.9s;
+  cursor: progress;
+}
+
+.magic-icon {
+  font-size: 18px;
+  color: var(--accent-2);
+}
+
+@keyframes magic-spin {
+  to {
+    --magic-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.magic,
+  button.magic.working {
+    animation: none;
+  }
+}
+
+/* Info icon with tooltip (hover or keyboard focus) */
+
+.info {
+  position: relative;
+  display: inline-flex;
+}
+
+button.info-btn {
+  display: inline-flex;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 4px;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+button.info-btn:hover,
+button.info-btn:focus-visible {
+  color: var(--text-primary);
+  outline: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 250px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 6px 20px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.info:hover .tooltip,
+.info:focus-within .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Inputs */
+
+label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--text-primary);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Previous-application warning */
+
+.previous-warning {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.previous-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+button.neutral.small {
+  padding: 3px 8px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.previous-warning ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.previous-warning li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--warn-divider);
+}
+
+.previous-warning li.same-role .previous-role {
+  font-weight: 600;
+}
+
+.previous-warning a {
+  color: var(--accent);
+}
+
+.previous-meta {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.previous-warning .tag {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--warn-tag-bg);
+  color: var(--warn-tag-text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Donation footer */
+
+.support {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.support a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.support a:hover {
+  text-decoration: underline;
+}
+
+.support-icon {
+  font-size: 14px;
+  vertical-align: -2px;
+}
+
+/* Connect options (shared by side panel and dashboard) */
+
+.connect-options label {
+  margin-top: 2px;
+}
+
+.connect-options input[type="text"] {
+  margin-bottom: 6px;
+}
+
+button.link-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  text-align: left;
+}
+
+button.link-btn:hover {
+  text-decoration: underline;
+}
+
+.panel p.connect-hint,
+.connect-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+}
+
+.panel p.connect-error,
+.connect-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
