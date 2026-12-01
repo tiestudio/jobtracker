@@ -1,6 +1,9 @@
 {
   "name": "job-tracker-public",
   "version": "0.1.0",
+  "description": "Chrome extension to track your job applications in your browser or your own Google Sheet.",
+  "license": "GPL-3.0-only",
+  "author": "TIES",
   "private": true,
   "type": "module",
   "scripts": {
