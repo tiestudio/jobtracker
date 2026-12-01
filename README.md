@@ -8,6 +8,7 @@ and CSV export. Your data stays in your browser, or in a Google Sheet in your ow
 
 - **Chrome Web Store:** <!-- TODO: store link -->coming soon
 - **Website:** <!-- TODO: https://YOUR-DOMAIN -->coming soon
+- **Source code:** https://github.com/tiestudio/jobtracker
 - **Privacy policy:** [site/privacy.html](site/privacy.html)
 
 ## Features
