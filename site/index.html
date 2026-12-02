@@ -3,19 +3,169 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Job Tracker — Keep track of every job application, right in Chrome</title>
-  <meta name="description" content="Job Tracker is a free Chrome extension that fills in job applications from the posting in one click and keeps them in your browser or your own Google Sheet." />
+  <title>Job Tracker – Free Job Application Tracker for Chrome</title>
+  <meta name="description" content="Track every job you apply for, free. Save job postings from Chrome’s side panel in one click and follow your applications in a simple dashboard — private, no account needed." />
   <link rel="canonical" href="https://jobtracker.ties.digital/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="TIES" />
+
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Job Tracker — every job application, one click away" />
-  <meta property="og:description" content="Fill in applications from the job posting in one click. Keep them in your browser or your own Google Sheet. Free." />
+  <meta property="og:site_name" content="Job Tracker" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Job Tracker – Free Job Application Tracker for Chrome" />
+  <meta property="og:description" content="Save job postings in one click and follow every application in one dashboard. Free, private, no account needed." />
   <meta property="og:url" content="https://jobtracker.ties.digital/" />
   <meta property="og:image" content="https://jobtracker.ties.digital/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Job Tracker: a job posting in Chrome with the Job Tracker side panel filled in" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Job Tracker – Free Job Application Tracker for Chrome" />
+  <meta name="twitter:description" content="Save job postings in one click and follow every application in one dashboard. Free, private, no account needed." />
+  <meta name="twitter:image" content="https://jobtracker.ties.digital/assets/og-image.png" />
+
   <meta name="theme-color" content="#003554" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-  <link rel="apple-touch-icon" href="assets/icon-128.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
+  <!-- Structured data for search engines. The FAQ part must match the visible FAQ:
+       update both together. Add "installUrl" to the app once the store link exists. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jobtracker.ties.digital/#website",
+      "url": "https://jobtracker.ties.digital/",
+      "name": "Job Tracker",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://jobtracker.ties.digital/#ties"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://jobtracker.ties.digital/#ties",
+      "name": "TIES",
+      "url": "https://jobtracker.ties.digital/",
+      "logo": "https://jobtracker.ties.digital/assets/icon-512.png",
+      "email": "support@ties.digital",
+      "founder": {
+        "@type": "Person",
+        "name": "Tiziano Mattia Bagnato"
+      },
+      "sameAs": [
+        "https://github.com/tiestudio/jobtracker",
+        "https://ko-fi.com/tiesdigital"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jobtracker.ties.digital/#app",
+      "name": "Job Tracker",
+      "description": "Free Chrome extension to track your job applications. Save job postings from Chrome's side panel in one click and follow every application in a dashboard, stored in your browser or your own Google Sheet.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Job application tracker",
+      "operatingSystem": "Google Chrome",
+      "url": "https://jobtracker.ties.digital/",
+      "image": "https://jobtracker.ties.digital/assets/og-image.png",
+      "screenshot": [
+        "https://jobtracker.ties.digital/assets/shot-hero.webp",
+        "https://jobtracker.ties.digital/assets/shot-dashboard.webp"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "isAccessibleForFree": true,
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "codeRepository": "https://github.com/tiestudio/jobtracker",
+      "author": {
+        "@id": "https://jobtracker.ties.digital/#ties"
+      },
+      "publisher": {
+        "@id": "https://jobtracker.ties.digital/#ties"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jobtracker.ties.digital/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Job Tracker really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There are no paid plans, limits or ads. If it helps your job search, you can support its development with a coffee on Ko-fi — entirely optional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Job Tracker open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The code is public on GitHub under the GPL-3.0 license, so anyone can check exactly what the extension does with your data. Bug reports are welcome there too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Google account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Out of the box, everything is saved in your browser. Connecting Google Sheets is optional — it’s handy if you want your applications in a spreadsheet or on several computers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which job sites does “Fill from this page” work on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It works best on sites that publish structured job information, which includes most company career pages and applicant-tracking systems. Elsewhere it makes a best guess. It can miss or misread fields, so always give them a quick check — it never overwrites anything you’ve typed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit my applications in Google Sheets directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The sheet is a normal spreadsheet in your Drive. Changes you make there show up in the dashboard, and rows you add by hand can be edited from Job Tracker too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I disconnect Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your sheet stays in your Drive, untouched. You can reconnect it later by pasting its link, or start a new one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get my data out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use “Export CSV” in the dashboard at any time. If you use Google Sheets, your data is already in your own spreadsheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in other browsers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Job Tracker is built for Google Chrome. It may work in other Chromium browsers that support side panels, but Chrome is the only one we test on."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +191,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">Free Chrome extension</span>
+        <span class="eyebrow">Free job application tracker for Chrome</span>
         <h1>Every job application, <span class="hl">one click</span> away.</h1>
         <p class="lead">
           Job Tracker lives in Chrome’s side panel. Open a job posting, fill in the role in one click,
@@ -221,7 +371,7 @@
     <section id="faq" class="alt">
       <div class="wrap">
         <div class="section-head">
-          <h2>Questions</h2>
+          <h2>Frequently asked questions</h2>
         </div>
         <div class="faq">
           <details>
