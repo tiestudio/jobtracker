@@ -4,7 +4,7 @@ A free Chrome extension that keeps track of the jobs you apply for. Save a job f
 panel in a couple of clicks, then follow every application in a dashboard: status, notes, search,
 and CSV export. Your data stays in your browser, or in a Google Sheet in your own Drive.
 
-<!-- TODO: add a screenshot, e.g. docs/screenshot.png -->
+![Job Tracker side panel next to a job posting](site/assets/shot-hero.webp)
 
 - **Chrome Web Store:** <!-- TODO: store link -->coming soon
 - **Website:** <!-- TODO: https://YOUR-DOMAIN -->coming soon

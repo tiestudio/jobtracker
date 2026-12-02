@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: -apple-system, "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* ---------- Browser window (natural size 1280 × 820) ---------- */
+  .win { width: 1280px; height: 820px; border-radius: 12px; overflow: hidden; background: #fff;
+         display: flex; flex-direction: column; transform-origin: top left; }
+  .win.framed { box-shadow: 0 30px 80px rgba(0, 18, 33, .45), 0 0 0 1px rgba(255,255,255,.08); }
+  .tabs { height: 38px; background: #DEE1E6; display: flex; align-items: flex-end; padding: 0 10px; gap: 8px; }
+  .lights { display: flex; gap: 8px; align-self: center; margin-right: 14px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .lights i:nth-child(1) { background: #FF5F57; } .lights i:nth-child(2) { background: #FEBC2E; } .lights i:nth-child(3) { background: #28C840; }
+  .tab { height: 30px; width: 290px; background: #fff; border-radius: 9px 9px 0 0; display: flex; align-items: center;
+         gap: 8px; padding: 0 12px; font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; }
+  .tab .fav { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+  .tab.ghost { background: transparent; color: #5F6368; width: 180px; }
+  .bar { height: 40px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 14px; border-bottom: 1px solid #E3E3E3; color: #5F6368; }
+  .bar svg { width: 18px; height: 18px; flex: none; }
+  .url { flex: 1; height: 30px; background: #F1F3F4; border-radius: 15px; display: flex; align-items: center; padding: 0 14px;
+         font-size: 13px; color: #202124; gap: 8px; }
+  .url span { color: #5F6368; }
+  .ext { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: #E8F0FE; }
+  .ext img { width: 18px; height: 18px; }
+  .content { flex: 1; display: flex; min-height: 0; }
+  .page { flex: 1; min-width: 0; overflow: hidden; position: relative; }
+  .panel { width: 390px; flex: none; border-left: 1px solid #DADCE0; display: flex; flex-direction: column; background: #fff; }
+  .panel-head { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #3C4043; border-bottom: 1px solid #ECECEC; }
+  .panel-head img { width: 16px; height: 16px; }
+  .panel-head .x { margin-left: auto; color: #5F6368; font-size: 16px; }
+  iframe { border: 0; display: block; width: 100%; flex: 1; background: transparent; }
+
+  .dark .tabs { background: #202124; } .dark .tab { background: #35363A; color: #E8EAED; } .dark .tab.ghost { background: transparent; color: #9AA0A6; }
+  .dark .bar { background: #35363A; border-bottom-color: #202124; color: #9AA0A6; }
+  .dark .url { background: #202124; color: #E8EAED; } .dark .url span { color: #9AA0A6; }
+  .dark .ext { background: #1F3A5A; } .dark.win { background: #161615; }
+  .dark .panel { background: #161615; border-left-color: #3C4043; }
+  .dark .panel-head { color: #E8EAED; border-bottom-color: #2A2A27; } .dark .panel-head .x { color: #9AA0A6; }
+
+  /* ---------- Fake job posting (fictional company) ---------- */
+  .jp { height: 100%; background: #F6F7F9; color: #1B1F24; }
+  .jp-top { height: 60px; background: #fff; border-bottom: 1px solid #E6E8EB; display: flex; align-items: center; padding: 0 40px; gap: 28px; font-size: 14px; color: #57606A; }
+  .jp-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #1B1F24; font-size: 16px; margin-right: auto; }
+  .jp-mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+  .jp-body { max-width: 760px; margin: 34px auto 0; padding: 0 40px; }
+  .jp-crumb { font-size: 13px; color: #6E7781; margin-bottom: 14px; }
+  .jp h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid #E1E4E8; color: #424A53; }
+  .jp-actions { display: flex; gap: 10px; margin-bottom: 30px; }
+  .jp-btn { padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .jp-card { background: #fff; border: 1px solid #E6E8EB; border-radius: 12px; padding: 26px 30px; font-size: 15px; line-height: 1.65; color: #2F363D; }
+  .jp-card h2 { font-size: 17px; margin: 0 0 8px; color: #1B1F24; }
+  .jp-card h2 + p { margin-top: 0; }
+  .jp-card ul { padding-left: 20px; margin: 6px 0 18px; }
+
+  /* ---------- Store / promo layouts ---------- */
+  .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden;
+           background: radial-gradient(1200px 600px at 85% -10%, rgba(0,166,251,.45), transparent 60%),
+                       radial-gradient(900px 500px at -10% 110%, rgba(0,166,251,.25), transparent 60%), #003554; color: #fff; }
+  .stage .head { position: absolute; left: 0; right: 0; text-align: center; }
+  .stage h1 { margin: 0; font-weight: 750; letter-spacing: -.02em; }
+  .stage .lede { margin: 0; color: rgba(255,255,255,.8); }
+  .stage .winwrap { position: absolute; }
+  .brandrow { display: flex; align-items: center; gap: 14px; }
+  .brandrow img { display: block; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const scene = q.get('scene') || 'hero';
+const mode = q.get('mode') || 'site';
+
+const POSTINGS = {
+  brightwave: {
+    color: '#5B4BDB', initial: 'B', company: 'Brightwave', host: 'careers.brightwave.example',
+    path: '/jobs/senior-product-designer', title: 'Senior Product Designer',
+    chips: ['Remote (Europe)', 'Full-time', 'Design', '€70k – €85k'],
+    body: `<h2>About the role</h2><p>Brightwave is looking for a Senior Product Designer to shape how thousands of small teams plan their week. You'll own end-to-end flows, from research to polished UI, and work closely with product and engineering.</p>
+      <h2>What you'll do</h2><ul><li>Lead design for our planning and scheduling features</li><li>Run discovery with customers and turn insights into prototypes</li><li>Contribute to and grow our design system</li></ul>
+      <h2>What we're looking for</h2><ul><li>5+ years designing web products</li><li>A portfolio that shows your process, not just the result</li></ul>`,
+  },
+  lumen: {
+    color: '#0E9F7E', initial: 'L', company: 'Lumen Health', host: 'jobs.lumenhealth.example',
+    path: '/senior-ux-designer', title: 'Senior UX Designer',
+    chips: ['London, UK', 'Hybrid', 'Full-time', 'Product'],
+    body: `<h2>About Lumen Health</h2><p>We build tools that help clinics spend less time on paperwork and more time with patients.</p>
+      <h2>The role</h2><p>As a Senior UX Designer you'll own the patient check-in experience across web and mobile, working with a small, senior team.</p>
+      <h2>You'll bring</h2><ul><li>Experience designing for complex, regulated products</li><li>Strong interaction and prototyping skills</li><li>Clear communication with clinicians and engineers</li></ul>`,
+  },
+};
+
+const ICON = '/icons/icon48.png';
+const SVG = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  reload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+};
+
+function posting(key) {
+  const p = POSTINGS[key];
+  return `<div class="jp">
+    <div class="jp-top"><div class="jp-brand"><div class="jp-mark" style="background:${p.color}">${p.initial}</div>${p.company}</div>
+      <span>Product</span><span>About</span><span style="color:${p.color};font-weight:600">Careers</span></div>
+    <div class="jp-body">
+      <div class="jp-crumb">Careers › Open roles › Design</div>
+      <h1>${p.title}</h1>
+      <div class="chips">${p.chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div>
+      <div class="jp-actions"><span class="jp-btn" style="background:${p.color};color:#fff">Apply now</span><span class="jp-btn" style="border:1px solid #D0D7DE;background:#fff">Share</span></div>
+      <div class="jp-card">${p.body}</div>
+    </div></div>`;
+}
+
+function win({ dark, tabTitle, tabColor, host, path, page, panel, framed }) {
+  return `<div class="win${dark ? ' dark' : ''}${framed ? ' framed' : ''}" id="win">
+    <div class="tabs"><div class="lights"><i></i><i></i><i></i></div>
+      <div class="tab">${tabColor ? `<span class="fav" style="background:${tabColor}"></span>` : `<img class="fav" src="${ICON}">`}${tabTitle}</div>
+      <div class="tab ghost">+</div></div>
+    <div class="bar">${SVG.back}${SVG.fwd}${SVG.reload}
+      <div class="url">${host ? SVG.lock : ''}${host ? `${host}<span>${path}</span>` : `<span>${path}</span>`}</div>
+      <div class="ext"><img src="${ICON}"></div>${SVG.dots}</div>
+    <div class="content"><div class="page">${page}</div>${panel ? `<div class="panel"><div class="panel-head"><img src="${ICON}">Job Tracker ▾<span class="x">✕</span></div>${panel}</div>` : ''}</div>
+  </div>`;
+}
+
+const sp = (params) => `<iframe src="/src/sidepanel/index.html?${params}"></iframe>`;
+const dash = (params) => `<iframe src="/src/dashboard/index.html?${params}" style="position:absolute;inset:0;width:100%;height:100%"></iframe>`;
+
+const SCENES = {
+  hero: { h: 'Save any job in two clicks', s: 'Open the side panel on a job posting and “Fill from this page” does the typing.',
+    win: () => { const p = POSTINGS.brightwave; return win({ tabTitle: `${p.title} – ${p.company}`, tabColor: p.color, host: p.host, path: p.path, page: posting('brightwave'), panel: sp('scene=filled') }); } },
+  dashboard: { h: 'All your applications in one place', s: 'Edit inline, filter by status, search, add notes and export to CSV.',
+    win: () => win({ tabTitle: 'Job Tracker — Dashboard', path: 'Job Tracker  ›  Dashboard', page: dash('theme=light') }) },
+  dup: { h: 'Know when you’ve already applied', s: 'Job Tracker warns you before you apply to the same company twice.',
+    win: () => { const p = POSTINGS.lumen; return win({ tabTitle: `${p.title} – ${p.company}`, tabColor: p.color, host: p.host, path: p.path, page: posting('lumen'), panel: sp('scene=dup') }); } },
+  storage: { h: 'Your data stays yours', s: 'Saved in your browser, or in a Google Sheet in your own Drive. No servers, no tracking.',
+    win: () => { const p = POSTINGS.brightwave; return win({ tabTitle: `${p.title} – ${p.company}`, tabColor: p.color, host: p.host, path: p.path, page: posting('brightwave'), panel: sp('scene=filled&click=' + encodeURIComponent('button[aria-label="Settings"]')) }); } },
+  dark: { h: 'Light or dark, your choice', s: 'A calm, clean interface that’s easy on the eyes, day and night.',
+    win: () => win({ dark: true, tabTitle: 'Job Tracker — Dashboard', path: 'Job Tracker  ›  Dashboard', page: dash('theme=dark') }) },
+};
+
+const S = SCENES[scene];
+const W = innerWidth, H = innerHeight;
+
+if (mode === 'site') {
+  // Window fills the image; the site's <figure> adds the border and shadow.
+  document.body.innerHTML = S.win();
+  document.getElementById('win').style.cssText += `border-radius:0;zoom:${W / 1280};`;
+} else if (mode === 'store') {
+  // 1280 × 800: headline on top, window below, bleeding off the bottom edge.
+  const scale = 0.84, top = 196;
+  document.body.innerHTML = `<div class="stage">
+    <div class="head" style="top:52px"><h1 style="font-size:46px">${S.h}</h1><p class="lede" style="font-size:20px;margin-top:14px">${S.s}</p></div>
+    <div class="winwrap" style="left:${(W - 1280 * scale) / 2}px;top:${top}px">${S.win().replace('class="win', 'class="win framed')}</div></div>`;
+  document.getElementById('win').style.zoom = scale;
+} else {
+  // Promo tiles and social image: logo + tagline on the left, window on the right.
+  const cfg = {
+    small:   { logo: 30, h: 30, s: 15, pad: 30, scale: 0.36, wx: 205, wy: 128, maxw: 380, sub: true },
+    marquee: { logo: 40, h: 50, s: 21, pad: 80, scale: 0.62, wx: 700, wy: 70, maxw: 560, sub: true },
+    og:      { logo: 36, h: 52, s: 22, pad: 72, scale: 0.56, wx: 610, wy: 150, maxw: 520, sub: true },
+  }[mode];
+  document.body.innerHTML = `<div class="stage">
+    <div style="position:absolute;left:${cfg.pad}px;top:${mode === 'small' ? 26 : '50%'};${mode === 'small' ? '' : 'transform:translateY(-50%);'}max-width:${cfg.maxw}px">
+      <div class="brandrow" style="margin-bottom:${mode === 'small' ? 12 : 26}px"><img src="/site-assets/logo-dark.png" style="height:${cfg.logo}px"></div>
+      <h1 style="font-size:${cfg.h}px;line-height:1.1">${mode === 'small' ? 'Track every job<br>you apply for' : 'Track every job you apply for'}</h1>
+      ${mode === 'small' ? '' : `<p class="lede" style="font-size:${cfg.s}px;line-height:1.45;margin-top:18px">Save postings in two clicks, follow every application in one dashboard. Free, private, no account needed.</p>`}
+    </div>
+    <div class="winwrap" style="left:${cfg.wx}px;top:${cfg.wy}px">${SCENES.hero.win().replace('class="win', 'class="win framed')}</div></div>`;
+  document.getElementById('win').style.zoom = cfg.scale;
+}
+</script>
+</body>
+</html>
