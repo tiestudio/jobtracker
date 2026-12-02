@@ -41,6 +41,8 @@ npm run build
 Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick
 the `dist` folder. `npm run dev` starts a watch build with hot reload.
 
+`npm run build` makes the Chrome Web Store build; `npm run build:dev` uses the OAuth client of the unpacked dev build instead.
+
 ### Google Sheets in your own build
 
 Local storage works out of the box. Google Sheets sign-in only works for the extension ID the

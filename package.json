@@ -7,8 +7,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "dev": "OAUTH_TARGET=dev vite",
+    "build": "vite build",
+    "build:dev": "OAUTH_TARGET=dev vite build"
   },
   "dependencies": {
     "preact": "^10.29.0"

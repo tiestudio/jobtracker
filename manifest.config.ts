@@ -1,6 +1,10 @@
 import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from './package.json' with { type: 'json' };
 
+// Chrome Extension OAuth clients (project 640662807616). Not secrets.
+const OAUTH_CLIENT_STORE = '640662807616-4s1t7s61kscvq2kaf1uuro733so5a28r.apps.googleusercontent.com';
+const OAUTH_CLIENT_DEV = '640662807616-9lm0m2a1tmt1d274i2vq0ipknnimigi5.apps.googleusercontent.com';
+
 export default defineManifest({
   manifest_version: 3,
   name: 'Job Tracker',
@@ -24,11 +28,11 @@ export default defineManifest({
   host_permissions: ['https://sheets.googleapis.com/*'],
   optional_host_permissions: ['http://*/*', 'https://*/*'],
   oauth2: {
-    // TODO before submitting: replace with the "Chrome Extension" OAuth
-    // client created for the Chrome Web Store item ID. This one belongs to
-    // the unpacked dev build's ID, so Google sign-in fails in the store build
-    // until it is swapped.
-    client_id: '640662807616-9lm0m2a1tmt1d274i2vq0ipknnimigi5.apps.googleusercontent.com',
+    // Google only accepts a "Chrome Extension" OAuth client from the
+    // extension ID it was created for, so the store build and an unpacked
+    // dev build need different clients. `npm run build` targets the store;
+    // `npm run build:dev` targets the unpacked dev build.
+    client_id: process.env.OAUTH_TARGET === 'dev' ? OAUTH_CLIENT_DEV : OAUTH_CLIENT_STORE,
     // drive.file (non-sensitive) only grants access to files this app
     // created, which is all it needs: it creates its own spreadsheet and
     // reads/writes only that one.
