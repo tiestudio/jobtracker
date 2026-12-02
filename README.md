@@ -7,9 +7,9 @@ and CSV export. Your data stays in your browser, or in a Google Sheet in your ow
 ![Job Tracker side panel next to a job posting](site/assets/shot-hero.webp)
 
 - **Chrome Web Store:** <!-- TODO: store link -->coming soon
-- **Website:** <!-- TODO: https://YOUR-DOMAIN -->coming soon
+- **Website:** https://jobtracker.ties.digital
 - **Source code:** https://github.com/tiestudio/jobtracker
-- **Privacy policy:** [site/privacy.html](site/privacy.html)
+- **Privacy policy:** https://jobtracker.ties.digital/privacy.html
 
 ## Features
 
