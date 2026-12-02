@@ -235,7 +235,6 @@ img { max-width: 100%; display: block; }
   color: var(--text-2);
 }
 
-.hero-shot { margin-top: 56px; }
 
 /* Screenshots (placeholders until real images are added) */
 
@@ -275,6 +274,8 @@ img { max-width: 100%; display: block; }
 /* Sections */
 
 section { padding: 72px 0; }
+
+#demo { padding-top: 8px; }
 
 .section-head {
   text-align: center;
@@ -378,7 +379,10 @@ section { padding: 72px 0; }
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  background: radial-gradient(circle at 30% 20%, #0B4A72, #001E31 70%);
+  background:
+    linear-gradient(rgba(0, 30, 49, 0.55), rgba(0, 30, 49, 0.55)),
+    url("assets/shot-hero.webp") center / cover,
+    #001E31;
 }
 
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -397,6 +401,8 @@ section { padding: 72px 0; }
   color: #fff;
   font-family: var(--font);
   font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   cursor: pointer;
 }
 
@@ -448,8 +454,10 @@ section { padding: 72px 0; }
   padding: 20px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
 }
+
+.alt .privacy-item { background: var(--bg); }
 
 .privacy-item svg { width: 24px; height: 24px; flex-shrink: 0; color: var(--accent-2); margin-top: 2px; }
 

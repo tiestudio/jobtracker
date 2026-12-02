@@ -1,0 +1,246 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Job Tracker: explainer video</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #001E31; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #003554; color: #fff; }
+  .bg { position: absolute; inset: -200px; }
+  .bg i { position: absolute; border-radius: 50%; filter: blur(40px); }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+
+  /* ---------- Hook ---------- */
+  .mess { position: absolute; left: 0; top: 0; will-change: auto; }
+  .m-tab { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 12px 12px 4px 4px;
+           background: #fff; color: #3C4043; font-size: 19px; box-shadow: 0 18px 40px rgba(0,10,20,.35); white-space: nowrap; }
+  .m-tab b { width: 20px; height: 20px; border-radius: 5px; display: block; }
+  .m-note { width: 230px; padding: 20px 22px; background: #FFE98A; color: #4A3F12; font-size: 22px; line-height: 1.3;
+            font-weight: 600; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,10,20,.35); }
+  .m-mail { width: 330px; padding: 16px 18px; background: #fff; color: #2A2A27; border-radius: 12px; font-size: 17px;
+            box-shadow: 0 18px 40px rgba(0,10,20,.35); }
+  .m-mail .from { font-weight: 700; margin-bottom: 4px; display: flex; gap: 10px; align-items: center; }
+  .m-mail .from i { width: 26px; height: 26px; border-radius: 50%; background: #E3F4FF; display: block; }
+  .m-mail .sub { color: #6E6C67; }
+  .m-sheet { display: grid; grid-template-columns: repeat(4, 86px); background: #fff; border-radius: 8px; overflow: hidden;
+             box-shadow: 0 18px 40px rgba(0,10,20,.35); font-size: 14px; color: #3C4043; }
+  .m-sheet span { height: 30px; border-right: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3; padding: 6px 8px; overflow: hidden; white-space: nowrap; }
+  .m-sheet span.h { background: #F1F3F4; font-weight: 600; }
+  .m-sheet span.q { color: #C5221F; font-weight: 700; }
+
+  .kin { position: absolute; left: 0; right: 0; text-align: center; font-size: 84px; font-weight: 750; letter-spacing: -.025em; line-height: 1.1; }
+  .kin .w { display: inline-block; white-space: pre; }
+  .accent { color: #00A6FB; }
+
+  /* ---------- Intro / CTA ---------- */
+  .glow { position: absolute; width: 1100px; height: 700px; left: 410px; top: 140px;
+          background: radial-gradient(closest-side, rgba(0,166,251,.45), rgba(0,166,251,0)); }
+  .center { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .tagline { font-size: 60px; font-weight: 750; letter-spacing: -.025em; margin: 0; }
+  .chips { display: flex; gap: 16px; justify-content: center; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-size: 26px; font-weight: 600;
+          background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+  .chip svg { width: 26px; height: 26px; color: #00A6FB; }
+
+  /* ---------- Browser window (natural size 1320 × 880) ---------- */
+  #winfx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+  #cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .win { width: 1320px; height: 880px; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column;
+         box-shadow: 0 40px 120px rgba(0, 10, 20, .55), 0 0 0 1px rgba(255,255,255,.08); }
+  .tabs { height: 38px; background: #DEE1E6; display: flex; align-items: flex-end; padding: 0 10px; gap: 4px; transition: background .5s; }
+  .lights { display: flex; gap: 8px; align-self: center; margin-right: 14px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .lights i:nth-child(1) { background: #FF5F57; } .lights i:nth-child(2) { background: #FEBC2E; } .lights i:nth-child(3) { background: #28C840; }
+  .tab { height: 30px; width: 290px; background: transparent; border-radius: 9px 9px 0 0; display: flex; align-items: center;
+         gap: 8px; padding: 0 12px; font-size: 12px; color: #5F6368; white-space: nowrap; overflow: hidden; flex: none; transition: background .5s, color .5s; }
+  .tab.on { background: #fff; color: #3C4043; }
+  .tab .fav { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+  .tab.ghost { width: 40px; justify-content: center; }
+  .bar { height: 40px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 14px; border-bottom: 1px solid #E3E3E3; color: #5F6368; transition: background .5s, border-color .5s; }
+  .bar svg { width: 18px; height: 18px; flex: none; }
+  .url { flex: 1; height: 30px; background: #F1F3F4; border-radius: 15px; display: flex; align-items: center; padding: 0 14px;
+         font-size: 13px; color: #202124; gap: 8px; white-space: nowrap; transition: background .5s, color .5s; }
+  .url span { color: #5F6368; }
+  .ext { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: #E8F0FE; }
+  .ext img { width: 18px; height: 18px; }
+  .content { flex: 1; display: flex; min-height: 0; }
+  .page { flex: 1; min-width: 0; overflow: hidden; position: relative; background: #F6F7F9; }
+  .page > .pg { position: absolute; inset: 0; }
+  .panel { width: 0; flex: none; border-left: 1px solid #DADCE0; display: flex; flex-direction: column; background: #fff; overflow: hidden; position: relative; }
+  .panel-head { height: 40px; width: 390px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #3C4043; border-bottom: 1px solid #ECECEC; flex: none; }
+  .panel-head img { width: 16px; height: 16px; }
+  .panel-head .x { margin-left: auto; color: #5F6368; font-size: 16px; }
+  .panel iframe { width: 390px; flex: 1; }
+  iframe { border: 0; display: block; background: transparent; }
+  .pg iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .win.dark .tabs { background: #202124; } .win.dark .tab { color: #9AA0A6; } .win.dark .tab.on { background: #35363A; color: #E8EAED; }
+  .win.dark .bar { background: #35363A; border-bottom-color: #202124; color: #9AA0A6; }
+  .win.dark .url { background: #202124; color: #E8EAED; } .win.dark .url span { color: #9AA0A6; }
+  .win.dark .ext { background: #1F3A5A; }
+
+  /* Fictional job postings */
+  .jp { height: 100%; background: #F6F7F9; color: #1B1F24; }
+  .jp-top { height: 60px; background: #fff; border-bottom: 1px solid #E6E8EB; display: flex; align-items: center; padding: 0 40px; gap: 28px; font-size: 14px; color: #57606A; }
+  .jp-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #1B1F24; font-size: 16px; margin-right: auto; }
+  .jp-mark { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+  .jp-body { max-width: 760px; margin: 34px auto 0; padding: 0 40px; }
+  .jp-crumb { font-size: 13px; color: #6E7781; margin-bottom: 14px; }
+  .jp h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+  .jp .chips2 { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .jp .chip2 { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid #E1E4E8; color: #424A53; }
+  .jp-actions { display: flex; gap: 10px; margin-bottom: 30px; }
+  .jp-btn { padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .jp-card { background: #fff; border: 1px solid #E6E8EB; border-radius: 12px; padding: 26px 30px; font-size: 15px; line-height: 1.65; color: #2F363D; }
+  .jp-card h2 { font-size: 17px; margin: 0 0 8px; color: #1B1F24; }
+  .jp-card h2 + p { margin-top: 0; }
+  .jp-card ul { padding-left: 20px; margin: 6px 0 18px; }
+
+  /* ---------- Overlays in stage coordinates ---------- */
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .ripple { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 3px solid #00A6FB; }
+  .badge { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px;
+           background: #fff; color: #003554; font-size: 26px; font-weight: 700; box-shadow: 0 20px 50px rgba(0,20,35,.35); white-space: nowrap; }
+  .badge .ok { width: 34px; height: 34px; border-radius: 50%; background: #00A6FB; color: #fff; display: grid; place-items: center; font-size: 20px; }
+  .steps { position: absolute; display: flex; gap: 14px; }
+  .step { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 14px; border-radius: 999px; background: #003554;
+          color: #fff; font-size: 26px; font-weight: 650; box-shadow: 0 20px 50px rgba(0,20,35,.4); white-space: nowrap; }
+  .step b { width: 38px; height: 38px; border-radius: 50%; background: #00A6FB; display: grid; place-items: center; font-size: 20px; }
+  .csv { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 14px; background: #fff; border-radius: 14px;
+         color: #2A2A27; font-size: 22px; font-weight: 600; box-shadow: 0 24px 60px rgba(0,20,35,.4); }
+  .csv .doc { width: 44px; height: 54px; border-radius: 6px; background: #1E8E3E; color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: end center; padding-bottom: 7px; }
+  .csv small { display: block; color: #6E6C67; font-size: 16px; font-weight: 500; }
+
+  #cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; pointer-events: none; transform-origin: 4px 3px; }
+  #cursor svg { width: 34px; height: 34px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+
+  /* ---------- Storage ---------- */
+  .label { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .label h3 { margin: 0; font-size: 46px; font-weight: 750; letter-spacing: -.02em; }
+  .label p { margin: 0; font-size: 24px; color: rgba(255,255,255,.75); }
+  .pill { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 6px 14px; border-radius: 999px; background: #00A6FB; color: #002033; }
+  .or { position: absolute; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 700;
+        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); }
+  .gsheet { position: absolute; width: 700px; background: #fff; border-radius: 16px; overflow: hidden; color: #202124; box-shadow: 0 40px 120px rgba(0,10,20,.55); }
+  .gs-top { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid #E3E3E3; font-size: 20px; }
+  .gs-top .ic { width: 30px; height: 40px; border-radius: 4px; background: #1E8E3E; position: relative; }
+  .gs-top .ic::after { content: ''; position: absolute; left: 7px; right: 7px; top: 12px; bottom: 9px; border: 2px solid #fff; border-radius: 1px;
+                       background: linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat, linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat; }
+  .gs-top small { display: block; color: #5F6368; font-size: 14px; }
+  .gs-grid { display: grid; grid-template-columns: 44px 120px 170px 240px 126px; font-size: 16px; }
+  .gs-grid span { height: 40px; padding: 10px 10px; border-right: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-grid span.n { background: #F8F9FA; color: #5F6368; text-align: center; padding: 10px 0; }
+  .gs-grid span.h { background: #F8F9FA; font-weight: 700; }
+
+  /* ---------- Privacy ---------- */
+  .shield { width: 150px; height: 150px; }
+  .priv-chips { display: grid; grid-template-columns: repeat(2, 380px); gap: 22px; }
+  .priv-chips .chip { justify-content: flex-start; font-size: 32px; padding: 22px 30px; }
+  .priv-chips .chip svg { width: 34px; height: 34px; }
+  .small { font-size: 26px; color: rgba(255,255,255,.75); }
+
+  /* The extension's rotating "magic" border, for the CTA button */
+  @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  .magic-cta { display: inline-flex; align-items: center; gap: 14px; padding: 26px 46px; border-radius: 18px; font-size: 34px; font-weight: 700; color: #003554;
+               border: 3px solid transparent;
+               background: linear-gradient(#fff, #fff) padding-box,
+                           conic-gradient(from var(--ang), #003554, #00A6FB, #9BDCFF, #00A6FB, #003554) border-box;
+               box-shadow: 0 0 60px rgba(0,166,251,.45); }
+  .magic-cta svg { width: 36px; height: 36px; color: #00A6FB; }
+
+  /* Captions (preview only; the rendered video gets them from render.mjs) */
+  #caption { position: absolute; left: 0; right: 0; bottom: 46px; display: flex; justify-content: center; pointer-events: none; }
+  .cap { max-width: 1400px; padding: 14px 28px; border-radius: 16px; background: rgba(0, 24, 40, .82); color: #fff; font-size: 40px; font-weight: 600;
+         line-height: 1.3; text-align: center; letter-spacing: -.005em; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bg"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+
+  <div class="layer" id="hook"></div>
+
+  <div class="layer" id="intro">
+    <div class="glow" id="introGlow"></div>
+    <div class="center" style="top:300px" id="introLogoWrap"><img id="introLogo" src="/site-assets/logo-dark.png" style="width:760px;display:block" alt=""></div>
+    <div class="center" style="top:540px" id="introTag"><p class="tagline">Every job application, <span class="accent">one click</span> away.</p></div>
+    <div class="center" style="top:670px" id="introChips"><div class="chips"></div></div>
+  </div>
+
+  <div class="layer" id="storage">
+    <div class="label" id="lblLocal" style="left:217px;width:686px;top:178px"><span class="pill">Default</span><h3>In your browser</h3></div>
+    <div class="or" id="orBubble" style="left:950px;top:548px">or</div>
+    <div class="label" id="lblSheet" style="left:1070px;width:700px;top:178px"><span class="pill" style="background:#34A853;color:#05210F">Optional</span><h3>In your own Google Sheet</h3></div>
+    <div class="gsheet" id="gsheet" style="left:1070px;top:360px">
+      <div class="gs-top"><span class="ic"></span><div>Job Tracker<small>My Drive</small></div></div>
+      <div class="gs-grid" id="gsGrid"></div>
+    </div>
+    <div class="center small" id="storageNote" style="top:870px">Job Tracker can only open the spreadsheet it creates. Nothing else in your Drive.</div>
+  </div>
+
+  <div id="winfx">
+    <div id="cam">
+      <div class="win" id="win">
+        <div class="tabs"><div class="lights"><i></i><i></i><i></i></div>
+          <div class="tab on" id="tab1"><span class="fav" id="tab1fav"></span><span id="tab1txt"></span></div>
+          <div class="tab" id="tab2"><img class="fav" src="/icons/icon48.png">Job Tracker — Dashboard</div>
+          <div class="tab ghost">+</div></div>
+        <div class="bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+          <div class="url" id="url"></div>
+          <div class="ext" id="extBtn"><img src="/icons/icon48.png"></div>
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+        </div>
+        <div class="content">
+          <div class="page" id="page">
+            <div class="pg" id="pgBright"></div>
+            <div class="pg" id="pgLumen"></div>
+            <div class="pg" id="pgDash">
+              <iframe id="dashA" src="/src/dashboard/index.html?theme=light"></iframe>
+              <iframe id="dashB" src="/src/dashboard/index.html" style="visibility:hidden"></iframe>
+            </div>
+          </div>
+          <div class="panel" id="panel">
+            <div class="panel-head"><img src="/icons/icon48.png">Job Tracker ▾<span class="x">✕</span></div>
+            <iframe id="sp" src="/src/sidepanel/index.html"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="privacy">
+    <div class="center" style="top:150px">
+      <svg class="shield" id="shield" viewBox="0 0 64 64" fill="none" stroke="#00A6FB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="shieldPath" d="M32 5 L54 13 V30 C54 44 44 54 32 59 C20 54 10 44 10 30 V13 Z" pathLength="1"/>
+        <path id="shieldTick" d="M22 32 L29 39 L43 24" pathLength="1"/>
+      </svg>
+    </div>
+    <div class="center" style="top:340px" id="privTitle"><p class="tagline">Private by design</p></div>
+    <div class="center" style="top:470px"><div class="priv-chips" id="privChips"></div></div>
+    <div class="center small" style="top:760px" id="privNote">Your data stays in your browser, or in your own Google Drive.</div>
+  </div>
+
+  <div class="layer" id="cta">
+    <div class="glow" id="ctaGlow"></div>
+    <div class="center" style="top:260px" id="ctaLogo"><img src="/site-assets/logo-dark.png" style="width:640px;display:block" alt=""></div>
+    <div class="center" style="top:470px" id="ctaTag"><p class="tagline">Less copy-paste, <span class="accent">more applying.</span></p></div>
+    <div class="center" style="top:620px" id="ctaBtn"><div class="magic-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+      Add to Chrome. It’s free.</div></div>
+    <div class="center small" style="top:780px" id="ctaNote">Available on the Chrome Web Store</div>
+  </div>
+
+  <div id="fx"></div>
+  <div id="cursor"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.2 L18 14.2 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+  <div id="caption"></div>
+</div>
+<script type="module" src="/timeline.js"></script>
+</body>
+</html>
